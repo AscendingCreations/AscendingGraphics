@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ## Unreleased
 
+## 0.48.0 (7. December, 2026)
+
+Changed
+- (Breaking) Updated to newest version of WGPU 31.0.1
+
 ## 0.47.1 (12. November, 2026)
 
 Changed
