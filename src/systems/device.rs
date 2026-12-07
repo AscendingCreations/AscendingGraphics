@@ -214,6 +214,7 @@ impl GpuWindow {
                         | wgpu::TextureUsages::RENDER_ATTACHMENT
                         | wgpu::TextureUsages::COPY_DST,
                     view_formats: &[TextureFormat::Depth32Float],
+                    texture_binding_view_dimension: None,
                 });
 
         texture.create_view(&wgpu::TextureViewDescriptor::default())

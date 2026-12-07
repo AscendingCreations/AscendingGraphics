@@ -45,7 +45,7 @@ use migration::*;
  * empty layer by using the layer_free_limit. This will allow us to control VRam usage.
  *
  * TODO Keep track of Indexs within an Atlas.
-*/
+ */
 pub struct AtlasSet<Data: Copy + Default = i32> {
     /// Texture in GRAM, Holds all the atlas layers.
     pub texture: wgpu::Texture,
@@ -194,6 +194,7 @@ impl<Data: Copy + Default> AtlasSet<Data> {
                     | wgpu::TextureUsages::COPY_DST
                     | wgpu::TextureUsages::COPY_SRC,
                 view_formats: &[self.format],
+                texture_binding_view_dimension: None,
             });
 
         let amount_to_copy = self.layers.len() - amount;
@@ -248,6 +249,7 @@ impl<Data: Copy + Default> AtlasSet<Data> {
                         | TextureUsages::COPY_SRC
                         | TextureUsages::TEXTURE_BINDING,
                 ),
+                swizzle: wgpu::TextureComponentSwizzle::default(),
             });
         let atlas_layout: Arc<BindGroupLayout> = renderer
             .get_layout(TextureLayout)
@@ -295,6 +297,7 @@ impl<Data: Copy + Default> AtlasSet<Data> {
                     | wgpu::TextureUsages::COPY_DST
                     | wgpu::TextureUsages::COPY_SRC,
                 view_formats: &[format],
+                texture_binding_view_dimension: None,
             });
 
         let texture_view = texture.create_view(&wgpu::TextureViewDescriptor {
@@ -311,6 +314,7 @@ impl<Data: Copy + Default> AtlasSet<Data> {
                     | TextureUsages::COPY_SRC
                     | TextureUsages::TEXTURE_BINDING,
             ),
+            swizzle: wgpu::TextureComponentSwizzle::default(),
         });
 
         let atlas_layout: Arc<BindGroupLayout> =
